@@ -67,7 +67,7 @@ public class SolSimpleRecordProcessor implements SolRecordProcessorIF {
         } else if (recordValue instanceof String) {
           msg.writeAttachment(((String) recordValue).getBytes(StandardCharsets.UTF_8));
         } else {
-          // Unknown recordValue type
+          log.error("Unsupported value type {}, no schema set", recordValue.getClass());
           msg.reset();
         }
       } else if (valueSchema.type() == Schema.Type.BYTES) {
@@ -79,11 +79,11 @@ public class SolSimpleRecordProcessor implements SolRecordProcessorIF {
       } else if (valueSchema.type() == Schema.Type.STRING) {
         msg.writeAttachment(((String) recordValue).getBytes(StandardCharsets.UTF_8));
       } else {
-        // Do nothing in all other cases
+        log.error("Unsupported schema type {}", recordValue.getClass());
         msg.reset();
       }
     } else {
-      // Invalid message
+      log.warn("Null record value passed for Kafka topic '{}', in partition {}, offset: {}", kafkaTopic, record.kafkaPartition(), record.kafkaOffset());
       msg.reset();
     }
 

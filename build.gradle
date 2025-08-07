@@ -68,6 +68,8 @@ dependencies {
     compileOnly "org.apache.kafka:connect-api:$kafkaVersion"
     implementation "com.solacesystems:sol-jcsmp:$solaceJavaAPIVersion"
     implementation "org.slf4j:slf4j-api:1.7.36"
+
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
 }
 
 pmd {
